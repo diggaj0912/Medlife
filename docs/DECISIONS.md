@@ -54,3 +54,10 @@ enforces roles with method security, and the switcher is removed when auth lands
 The dev machine used for Phase 0 has no JDK. `services/api` ships a Maven wrapper (`./mvnw`) for anyone with
 JDK 21, and the README documents a Docker-only command (`maven:3.9-eclipse-temurin-21` with the Docker socket
 mounted so Testcontainers works).
+
+## D-012: Local object storage is SeaweedFS, not MinIO
+MinIO stopped publishing free container images, and the `minio/*` pulls fail on Docker Hub and Quay. Locally we use
+SeaweedFS (Apache-2.0) through its S3 gateway on `localhost:9000`, and `amazon/aws-cli` creates the private
+buckets. The API only talks plain S3 (AWS SDK with an endpoint override), so prod can use AWS S3 or any
+S3-compatible store with no code change. The SeaweedFS identity file is generated at container start from
+`S3_ACCESS_KEY`/`S3_SECRET_KEY`, so no credential lives in the repo.

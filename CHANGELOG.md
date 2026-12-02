@@ -9,7 +9,7 @@
   stateless security with a CORS allowlist and CSP, RFC 7807 errors (including 401), `X-Request-Id` propagation,
   ECS JSON logging, Actuator health/metrics, springdoc OpenAPI + Swagger UI, MapStruct, `seed` profile,
   multi-stage non-root Dockerfile.
-- **Infra:** Docker Compose with PostGIS 16, Redis 7, MinIO (+ private buckets), Mailpit and the API.
+- **Infra:** Docker Compose with PostGIS 16, Redis 7, S3-compatible storage (SeaweedFS, + private buckets), Mailpit and the API.
 - **packages/ui:** design tokens, Tailwind v4 theme, INR / 12-hour formatters, 19 web components (Storybook)
   and 10 native components.
 - **packages/api-client:** OpenAPI-generated types, `createApiClient` (auth + Accept-Language middleware),

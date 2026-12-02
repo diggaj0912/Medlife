@@ -23,7 +23,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DECISIONS.md](docs/DE
 
 ```bash
 pnpm install
-pnpm stack:up          # Postgres+PostGIS, Redis, MinIO, Mailpit and the API (http://localhost:8080)
+pnpm stack:up          # Postgres+PostGIS, Redis, S3 (SeaweedFS), Mailpit and the API (http://localhost:8080)
 pnpm dev               # web → http://localhost:3000 · admin → http://localhost:3001
 pnpm dev:mobile        # Expo dev server (press a / i, or scan with Expo Go)
 pnpm storybook         # component library → http://localhost:6006
@@ -33,7 +33,7 @@ pnpm storybook         # component library → http://localhost:6006
 |---|---|
 | http://localhost:8080/swagger-ui.html | API docs |
 | http://localhost:8080/actuator/health | API health |
-| http://localhost:9001 | MinIO console (`medibyte` / `medibyte-dev-secret`) |
+| http://localhost:9000 | S3 endpoint (SeaweedFS; dev keys `medibyte` / `medibyte-dev-secret`) |
 | http://localhost:8025 | Mailpit (captured email) |
 
 Copy each `.env.example` to `.env` (in `apps/web`, `apps/admin`, `apps/mobile`, `infra`) to override defaults.

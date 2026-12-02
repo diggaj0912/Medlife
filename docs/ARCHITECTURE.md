@@ -13,7 +13,7 @@
                  ┌───────▼────────┐
                  │ services/api   │  Spring Boot 3.5 · Java 21
                  └─┬─────┬──────┬─┘
-        PostgreSQL 16  Redis 7  S3/MinIO
+        PostgreSQL 16  Redis 7  S3 (SeaweedFS locally)
         + PostGIS      (OTP, locks,  (private buckets,
         + pg_trgm      rate limits)  signed URLs)
 ```

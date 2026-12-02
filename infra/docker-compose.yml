@@ -32,37 +32,49 @@ services:
       timeout: 3s
       retries: 20
 
-  minio:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
+  # S3-compatible object storage (SeaweedFS). MinIO no longer publishes free container images; see DECISIONS D-012.
+  # S3 endpoint on host: http://localhost:9000. The identity file is generated from env so no credential is committed.
+  s3:
+    image: chrislusf/seaweedfs:latest
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - >
+        printf '{"identities":[{"name":"app","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}'
+        "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY" > /tmp/s3.json &&
+        exec weed server -dir=/data -s3 -s3.port=8333 -s3.config=/tmp/s3.json
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-medibyte}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-medibyte-dev-secret}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-medibyte}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-medibyte-dev-secret}
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "9000:8333"
     volumes:
-      - miniodata:/data
+      - s3data:/data
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
+      # Any HTTP answer (403 for anonymous) means the gateway is up.
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8333/ 2>&1 | grep -q 403 || wget -q -O /dev/null http://localhost:8333/"]
       interval: 5s
       timeout: 3s
-      retries: 20
+      retries: 30
 
-  # Creates the private buckets once MinIO is healthy. No bucket is public; files are served via signed URLs.
-  minio-init:
-    image: minio/mc:latest
+  # Creates the private buckets once storage is up. Nothing is public; files are served via pre-signed URLs.
+  s3-init:
+    image: amazon/aws-cli:latest
     depends_on:
-      minio:
+      s3:
         condition: service_healthy
-    entrypoint: >
-      /bin/sh -c "
-      mc alias set local http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD} &&
-      for b in prescriptions reports ecards images; do mc mb --ignore-existing local/medibyte-$$b; mc anonymous set none local/medibyte-$$b; done
-      "
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - >
+        for b in prescriptions reports ecards images; do
+        aws --endpoint-url http://s3:8333 s3api head-bucket --bucket medibyte-$$b 2>/dev/null ||
+        aws --endpoint-url http://s3:8333 s3 mb s3://medibyte-$$b || exit 1;
+        done
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-medibyte}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-medibyte-dev-secret}
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-medibyte}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-medibyte-dev-secret}
+      AWS_DEFAULT_REGION: ap-south-1
     restart: "no"
 
   # Mailpit: maintained drop-in for MailHog (same role: catch all dev email). UI at http://localhost:8025
@@ -94,4 +106,4 @@ services:
 volumes:
   pgdata:
   redisdata:
-  miniodata:
+  s3data:
