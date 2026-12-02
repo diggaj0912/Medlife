@@ -1,0 +1,15 @@
+# Maestro smoke test: launch → Home renders → each bottom tab opens.
+# Run: maestro test apps/mobile/maestro/smoke.yaml  (needs a dev build or Expo Go on a simulator/emulator)
+appId: health.medibyte.app
+---
+- launchApp
+- assertVisible: "Find the Right Hospital for Your Need"
+- assertVisible: "Blood Bank"
+- tapOn: "Your Bookings"
+- assertVisible: "No bookings yet"
+- tapOn: "Insurance"
+- assertVisible: "Add your health insurance"
+- tapOn: "Profile"
+- assertVisible: "Sign in to see your profile"
+- tapOn: "Home"
+- assertVisible: "Explore Hospitals"

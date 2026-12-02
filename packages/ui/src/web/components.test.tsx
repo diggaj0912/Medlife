@@ -61,7 +61,7 @@ describe('SegmentedTabs', () => {
 });
 
 describe('cards', () => {
-  it('HospitalCard shows the cashless badge and INR-free metadata', () => {
+  it('HospitalCard shows rating, distance and the cashless badge', () => {
     render(<HospitalCard hospital={demoHospital} />);
     expect(screen.getByText('Medanta – The Medicity')).toBeInTheDocument();
     expect(screen.getByText('Cashless Available')).toBeInTheDocument();
