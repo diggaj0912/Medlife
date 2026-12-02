@@ -3,7 +3,7 @@
  * RN host (Expo app, Jest) without a Tailwind runtime. Icons are passed in as nodes, which keeps this package
  * free of icon-library and Expo dependencies.
  */
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -276,7 +276,7 @@ export function ListRow({
 /* ---------------------------------------------------------------- Skeleton */
 
 export function Skeleton({ style }: { style?: StyleProp<ViewStyle> }) {
-  const opacity = useRef(new Animated.Value(0.5)).current;
+  const [opacity] = useState(() => new Animated.Value(0.5));
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
