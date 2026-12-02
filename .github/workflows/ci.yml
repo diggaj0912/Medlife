@@ -28,6 +28,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - run: pnpm --filter @medibyte/ui build-storybook
       - name: Dependency audit (high+)
         run: pnpm audit --audit-level high --prod
         continue-on-error: true # report-only until Phase 9 hardening

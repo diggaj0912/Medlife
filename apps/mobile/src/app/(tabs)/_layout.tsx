@@ -32,8 +32,13 @@ export default function TabsLayout() {
           name={tab.name}
           options={{
             title: t(`tabs.${tab.key}`),
-            tabBarIcon: ({ color, focused, size }) => (
-              <Ionicons name={focused ? tab.iconActive : tab.icon} color={color} size={size} />
+            // The navigator's `color` is an opaque ColorValue that Ionicons' types reject; use the same tokens directly.
+            tabBarIcon: ({ focused, size }) => (
+              <Ionicons
+                name={focused ? tab.iconActive : tab.icon}
+                color={focused ? colors.primary : colors.textMuted}
+                size={size}
+              />
             ),
           }}
         />

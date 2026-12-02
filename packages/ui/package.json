@@ -18,7 +18,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006",
-    "build": "storybook build -o storybook-static --quiet"
+    "build-storybook": "storybook build -o storybook-static --quiet"
   },
   "dependencies": {
     "lucide-react": "^1.86.0"
