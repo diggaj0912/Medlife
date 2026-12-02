@@ -1,0 +1,45 @@
+/*
+ * MEDIBYTE Tailwind v4 theme. Mirrors src/tokens.ts (enforced by tokens.test.ts).
+ * Consumers: `@import "tailwindcss"; @import "@medibyte/ui/theme.css";`
+ * and `@source` the ui package so its class names are generated.
+ */
+@theme {
+  --color-primary: #2563EB;
+  --color-primary-pressed: #1D4ED8;
+  --color-primary-soft: #6B9BF2;
+  --color-primary-tint: #EAF1FE;
+  --color-brand-navy: #2F4A7A;
+  --color-gradient-from: #FFFFFF;
+  --color-gradient-to: #8DBBF7;
+  --color-surface: #F4F7FD;
+  --color-card: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-text-muted: #64748B;
+  --color-text-inverse: #FFFFFF;
+  --color-success: #16A34A;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #D97706;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEE2E2;
+  --color-star: #F59E0B;
+  --color-tile-blue: #E3EDFD;
+  --color-tile-purple: #EDE7FB;
+  --color-tile-red: #FDE6E6;
+  --color-tile-green: #E4F6EA;
+  --color-tile-orange: #FDEEDF;
+  --color-tile-grey: #EEF0F4;
+
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-sheet: 24px;
+
+  --shadow-card: 0 4px 16px rgba(37, 99, 235, 0.08);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(180deg, var(--color-gradient-from) 0%, var(--color-gradient-from) 55%, var(--color-gradient-to) 100%);
+}

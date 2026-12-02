@@ -1,0 +1,58 @@
+import type { Messages } from './en';
+
+/** Hindi — complete. */
+export const hi: Messages = {
+  common: {
+    appName: 'MEDIBYTE',
+    tagline: 'हेल्थकेयर',
+    continue: 'जारी रखें',
+    next: 'आगे',
+    submit: 'जमा करें',
+    finish: 'पूरा करें',
+    cancel: 'रद्द करें',
+    retry: 'फिर से कोशिश करें',
+    viewAll: 'सभी देखें',
+    loading: 'लोड हो रहा है…',
+    comingSoon: 'जल्द आ रहा है',
+    errorGeneric: 'कुछ गलत हो गया। कृपया फिर से कोशिश करें।',
+    estimateDisclaimer: 'दिखाई गई लागत और कवरेज अनुमानित हैं और बदल सकती हैं।',
+  },
+  tabs: {
+    home: 'होम',
+    search: 'खोजें',
+    bookings: 'आपकी बुकिंग',
+    insurance: 'बीमा',
+    profile: 'प्रोफ़ाइल',
+  },
+  home: {
+    searchDoctor: 'डॉक्टर, बीमारी खोजें…',
+    selectLocation: 'स्थान चुनें',
+    chooseDate: 'तारीख चुनें',
+    insurance: 'बीमा',
+    findResults: 'परिणाम देखें',
+    promoEyebrow: 'भरोसेमंद देखभाल, हर जगह',
+    promoTitle: 'अपनी ज़रूरत के लिए सही अस्पताल खोजें',
+    promoSubtitle: 'लागत की तुलना करें, बीमा जाँचें और भरोसे के साथ बुक करें।',
+    promoCta: 'अस्पताल देखें',
+  },
+  categories: {
+    hospital: 'अस्पताल',
+    doctors: 'डॉक्टर',
+    treatment: 'इलाज',
+    medicines: 'दवाइयाँ',
+    labTests: 'लैब टेस्ट',
+    bloodBank: 'ब्लड बैंक',
+    insurance: 'बीमा',
+    more: 'और',
+  },
+  empty: {
+    bookingsTitle: 'अभी कोई बुकिंग नहीं',
+    bookingsBody: 'आपकी अपॉइंटमेंट, लैब टेस्ट, ऑर्डर और ठहरने की बुकिंग यहाँ दिखेंगी।',
+    searchTitle: 'सब कुछ खोजें',
+    searchBody: 'डॉक्टर, अस्पताल, इलाज, टेस्ट और दवाइयाँ एक ही जगह।',
+    insuranceTitle: 'अपना स्वास्थ्य बीमा जोड़ें',
+    insuranceBody: 'कैशलेस इलाज का लाभ लें और बुक करने से पहले कवरेज जाँचें।',
+    profileTitle: 'अपनी प्रोफ़ाइल देखने के लिए साइन इन करें',
+    profileBody: 'परिवार के सदस्य, रिकॉर्ड और पसंद प्रबंधित करें।',
+  },
+};

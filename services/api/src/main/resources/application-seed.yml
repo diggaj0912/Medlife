@@ -1,0 +1,4 @@
+# `seed` profile: also applies demo data from db/seed (see db/seed/README.md).
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed

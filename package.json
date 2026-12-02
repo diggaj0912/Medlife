@@ -1,0 +1,27 @@
+{
+  "name": "medibyte",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.18"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@medibyte/web --filter=@medibyte/admin",
+    "dev:mobile": "pnpm --filter @medibyte/mobile start",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "storybook": "pnpm --filter @medibyte/ui storybook",
+    "stack:up": "docker compose -f infra/docker-compose.yml up -d --build",
+    "stack:down": "docker compose -f infra/docker-compose.yml down",
+    "api:spec": "node scripts/fetch-openapi.mjs && pnpm --filter @medibyte/api-client generate",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "eslint": "^9.39.5",
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import '../src/theme.css';
+@source '../src';
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}

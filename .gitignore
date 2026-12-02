@@ -1,0 +1,41 @@
+node_modules/
+.pnpm-store/
+.turbo/
+dist/
+build/
+coverage/
+storybook-static/
+*.tsbuildinfo
+next-env.d.ts
+
+# Next.js
+.next/
+out/
+
+# Expo
+.expo/
+apps/mobile/ios/
+apps/mobile/android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Java
+services/api/target/
+*.class
+.idea/
+*.iml
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Test output
+test-results/
+playwright-report/
+
+.DS_Store
+Thumbs.db
