@@ -1,0 +1,141 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MEDIBYTE Healthcare API",
+    "description": "Patient, partner and admin APIs. Errors follow RFC 7807 (application/problem+json).",
+    "version": "0.1.0"
+  },
+  "tags": [
+    {
+      "name": "Meta",
+      "description": "App bootstrap configuration"
+    }
+  ],
+  "paths": {
+    "/api/v1/meta": {
+      "get": {
+        "tags": [
+          "Meta"
+        ],
+        "summary": "App configuration and supported languages",
+        "operationId": "getAppMeta",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppMeta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta/languages": {
+      "get": {
+        "tags": [
+          "Meta"
+        ],
+        "summary": "Languages available on the language picker",
+        "operationId": "listLanguages",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Language"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AppMeta": {
+        "type": "object",
+        "properties": {
+          "appName": {
+            "type": "string",
+            "example": "MEDIBYTE Healthcare"
+          },
+          "apiVersion": {
+            "type": "string",
+            "example": "0.1.0"
+          },
+          "otpLength": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of digits in login OTPs",
+            "example": 6
+          },
+          "otpResendSeconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds before an OTP can be resent",
+            "example": 30
+          },
+          "currency": {
+            "type": "string",
+            "example": "INR"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            }
+          }
+        },
+        "required": [
+          "apiVersion",
+          "appName",
+          "currency",
+          "languages",
+          "otpLength",
+          "otpResendSeconds"
+        ]
+      },
+      "Language": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "hi"
+          },
+          "name": {
+            "type": "string",
+            "example": "Hindi"
+          },
+          "nativeName": {
+            "type": "string",
+            "example": "हिन्दी"
+          },
+          "rtl": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "nativeName",
+          "rtl"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

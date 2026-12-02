@@ -24,7 +24,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DECISIONS.md](docs/DE
 ```bash
 pnpm install
 pnpm stack:up          # Postgres+PostGIS, Redis, S3 (SeaweedFS), Mailpit and the API (http://localhost:8080)
-pnpm dev               # web → http://localhost:3000 · admin → http://localhost:3001
+pnpm dev               # web → http://localhost:3000 · admin → http://localhost:3001/admin
 pnpm dev:mobile        # Expo dev server (press a / i, or scan with Expo Go)
 pnpm storybook         # component library → http://localhost:6006
 ```

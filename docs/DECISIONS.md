@@ -61,3 +61,15 @@ SeaweedFS (Apache-2.0) through its S3 gateway on `localhost:9000`, and `amazon/a
 buckets. The API only talks plain S3 (AWS SDK with an endpoint override), so prod can use AWS S3 or any
 S3-compatible store with no code change. The SeaweedFS identity file is generated at container start from
 `S3_ACCESS_KEY`/`S3_SECRET_KEY`, so no credential lives in the repo.
+
+## D-013: Vercel deployment = one project, two Next.js services (draft, pending review)
+`vercel.json` defines `web` (public at `/`) and `admin` (public at `/admin`, `basePath: '/admin'`) as Vercel
+services on one domain. Neither calls the other, so there are no bindings. The Spring Boot API is a Java container
+and is not a Vercel service. It is hosted separately, and the browser reaches it via `NEXT_PUBLIC_API_URL` (the API's
+`CORS_ALLOWED_ORIGINS` must include the Vercel domain). `packages/ui` (Storybook) is not deployed. If a Next
+server component or route handler later calls the API server-side, that call uses a server-only `API_URL`.
+
+## D-014: Inter is self-hosted via `@fontsource-variable/inter`
+`next/font/google` downloads fonts at build time with a 3 s timeout, which stalled admin's first compile for minutes
+on a slow network and can fail CI/Vercel builds. The fontsource package bundles the woff2 files, so builds need no
+network and no request goes to Google at runtime (better for privacy too).
